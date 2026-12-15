@@ -67,3 +67,21 @@ window.addEventListener("load",()=>{
   if(!splash)return;
   window.setTimeout(()=>{splash.remove();},4800);
 });
+
+
+// Tanvi's pupils gently follow the pointer / finger position.
+(()=>{
+  const face=document.getElementById("tanviEyes");
+  if(!face)return;
+  const eyes=face.querySelectorAll(".eye i");
+  const follow=(x,y)=>{
+    const r=face.getBoundingClientRect();
+    const dx=(x-(r.left+r.width/2))/(r.width/2);
+    const dy=(y-(r.top+r.height/2))/(r.height/2);
+    const px=Math.max(-5,Math.min(5,dx*5));
+    const py=Math.max(-6,Math.min(6,dy*6));
+    eyes.forEach(p=>{p.style.transform="translate("+px+"px,"+py+"px)";});
+  };
+  document.addEventListener("pointermove",e=>follow(e.clientX,e.clientY),{passive:true});
+  document.addEventListener("pointerleave",()=>eyes.forEach(p=>p.style.transform="translate(0,0)"));
+})();
