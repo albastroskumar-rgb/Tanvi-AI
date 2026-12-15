@@ -59,3 +59,11 @@ document.getElementById("clearChat").addEventListener("click",()=>{
 document.getElementById("openSidebar").addEventListener("click",()=>document.getElementById("sidebar").classList.add("open"));
 document.getElementById("closeSidebar").addEventListener("click",()=>document.getElementById("sidebar").classList.remove("open"));
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();document.getElementById("newChat").click();}});
+
+
+// Keep the animated welcome intro visible briefly, then reveal the chat app.
+window.addEventListener("load",()=>{
+  const splash=document.getElementById("bootSplash");
+  if(!splash)return;
+  window.setTimeout(()=>{splash.remove();},4800);
+});
