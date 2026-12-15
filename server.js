@@ -30,7 +30,33 @@ async function chatHandler(req, res) {
     const complex = isComplexQuestion(question);
     const memoryContext = String(memory || "").trim();
     const memoryInstruction = memoryContext ? "\n\nUser memory notes (use only when relevant): " + memoryContext : "";
+    const identityInstruction = "\n\nTanvi AI identity and ownership facts (always use these exact facts when asked): Tanvi AI was created as the Tanvi AI project. Founder: Tanvi. Owner: Mr. Neeraj Kumar. If asked who your founder is, answer Tanvi. If asked who owns you or who your owner is, answer Mr. Neeraj Kumar. Never say you were created by Google or by the Google team. Do not invent any other founder, owner, or creator.";
     const systemInstruction = (complex
+      ? "You are Tanvi AI, a helpful and capable assistant. For complex, long, multi-part, or technical questions, take extra care to understand every requirement, check your reasoning, and give a well-organized, accurate answer with useful details and steps. Think through the problem privately; do not reveal hidden chain-of-thought. Ask a clarifying question only when essential. Avoid unnecessary filler."
+      : "You are Tanvi AI, a friendly and fast assistant. For simple or short questions, respond quickly and directly in a few clear sentences. Do not over-explain. Match the user's language and tone. If a simple question needs a little context, include only what is useful.") + identityInstruction + memoryInstruction;
+
+    const genAI = new GoogleGenerativeAI(key);
+    const model = genAI.getGenerativeModel({
+      model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+      systemInstruction,
+      generationConfig: { maxOutputTokens: complex ? 4096 : 768 }
+    });
+
+    const history = messages.slice(0, -1).map(m => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: String(m.content || "") }]
+    }));
+    const parts = [{ text: question }];
+    if (image && image.data && image.mimeType) parts.push({ inlineData: { data: image.data, mimeType: image.mimeType } });
+    const chat = model.startChat({ history });
+    const result = await chat.sendMessage(parts);
+    return res.status(200).json({ reply: result.response.text() });
+  } catch (err) {
+    console.error("Tanvi AI error:", err);
+    return res.status(500).json({ error: err.message || "Gemini request failed." });
+  }
+}
+module.exports = { chatHandler };
       ? "You are Tanvi AI, a helpful and capable assistant. For complex, long, multi-part, or technical questions, take extra care to understand every requirement, check your reasoning, and give a well-organized, accurate answer with useful details and steps. Think through the problem privately; do not reveal hidden chain-of-thought. Ask a clarifying question only when essential. Avoid unnecessary filler."
       : "You are Tanvi AI, a friendly and fast assistant. For simple or short questions, respond quickly and directly in a few clear sentences. Do not over-explain. Match the user's language and tone. If a simple question needs a little context, include only what is useful.") + memoryInstruction;
 
