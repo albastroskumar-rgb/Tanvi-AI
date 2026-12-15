@@ -27,3 +27,35 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.34;ba
 .history-item{display:block;width:100%;padding:9px 10px;border:0;background:transparent;color:#916f7f;text-align:left;border-radius:9px;font:12px 'DM Sans';overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.history-item:hover{background:#ffffff80;color:#694456}
 @media(max-width:760px){.app-shell{min-height:560px}.sidebar{position:fixed;z-index:5;left:-300px;top:0;bottom:0;height:calc(100dvh - 20px);margin:10px;width:280px;transition:left .22s;box-shadow:15px 0 50px #a74e7240}.sidebar.open{left:0}.menu-btn,.mobile-close{display:block}.topbar{padding:0 15px}.main-panel{margin:9px;border-radius:23px}.chat-scroll{padding:23px 13px}.welcome{margin:5vh auto 25px}.suggestions{grid-template-columns:1fr;margin-top:25px}.composer-area{width:calc(100% - 22px)}.top-action span{display:none}.msg{max-width:92%}}
 @media(max-width:390px){.welcome h1{font-size:31px}.suggestion{padding:12px}.model-pill{display:none}.welcome p{font-size:12px}}
+
+
+/* Dreamy pink night sky + animated voice-assistant core */
+body{background:linear-gradient(180deg,#160d27 0%,#321331 30%,#76254f 67%,#e96c9b 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.95;background-image:
+radial-gradient(2px 2px at 7% 12%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 17% 35%,#ffe5f4 98%,transparent),radial-gradient(2px 2px at 29% 9%,#fff 98%,transparent),radial-gradient(1px 1px at 41% 24%,#fff 98%,transparent),radial-gradient(2px 2px at 54% 13%,#ffe5f4 98%,transparent),radial-gradient(1.5px 1.5px at 68% 31%,#fff 98%,transparent),radial-gradient(2px 2px at 79% 11%,#fff 98%,transparent),radial-gradient(1px 1px at 91% 29%,#ffe5f4 98%,transparent),radial-gradient(1px 1px at 12% 68%,#fff 98%,transparent),radial-gradient(2px 2px at 87% 72%,#fff 98%,transparent),radial-gradient(1px 1px at 62% 82%,#fff 98%,transparent);background-size:100% 100%;animation:starTwinkle 4s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,#ff8db52b 0,transparent 42%),radial-gradient(ellipse at 10% 100%,#ff8bb83d 0,transparent 45%);mix-blend-mode:screen}
+.app-shell{z-index:1}
+@keyframes starTwinkle{0%{opacity:.48;filter:brightness(.8)}100%{opacity:1;filter:brightness(1.65)}}
+.sidebar{background:rgba(37,18,43,.52);border-color:#ffffff26;box-shadow:0 18px 60px #09041255}
+.side-brand,.profile-copy,.owner-row b{color:#fff0f7}.side-label,.history-empty,.memory-card p,.profile-copy small,.owner-row,.memory-card small{color:#e2b5cc}
+.side-link{background:#ffffff12;border-color:#ffffff20;color:#ffe9f3}.memory-card,.owner-card{background:#ffffff12;border-color:#ffffff25}
+.memory-heading,.owner-title{color:#ffe8f2}.memory-card textarea{background:#170f25a8;border-color:#ffffff24;color:#fff}
+.main-panel{background:rgba(39,15,42,.34);border-color:#ffffff35;box-shadow:0 20px 70px #09041255}
+.topbar{border-color:#ffffff25}.top-title{color:#fff0f7}.model-pill,.top-action{background:#ffffff12;border-color:#ffffff35;color:#ffe4ef}
+.chat-scroll{position:relative}
+.welcome-orb{width:104px;height:104px;border-radius:50%;background:conic-gradient(from 0deg,#ff8cbb,#9f8bff,#75e8e0,#ffb0d1,#ff8cbb);box-shadow:0 0 25px #ff6ea888,0 0 65px #a78aff66,inset 0 0 18px #ffffffa8;animation:orbFloat 3.6s ease-in-out infinite,orbHue 8s linear infinite}
+.welcome-orb:before,.welcome-orb:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid #ffd5e8a6;animation:orbPulse 2.8s ease-out infinite}
+.welcome-orb:after{inset:-18px;animation-delay:1.4s;border-color:#d9c5ff80}
+.welcome-orb span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#fff8,transparent 32%),linear-gradient(145deg,#311b48,#8d3c76 65%,#d85b94);color:white;font:800 34px Manrope;text-shadow:0 0 16px #fff;box-shadow:inset 0 0 18px #ffffff55,0 0 20px #ffb4dc66}
+.welcome-orb i{width:12px;height:12px;right:4px;bottom:10px;background:#9ffff0;border:2px solid #63345e;box-shadow:0 0 14px #8fffff}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.035)}}
+@keyframes orbHue{to{filter:hue-rotate(360deg)}}
+@keyframes orbPulse{0%{transform:scale(.88);opacity:.85}100%{transform:scale(1.35);opacity:0}}
+.welcome h1{color:#fff4fa;text-shadow:0 3px 24px #19091e66}.welcome h1 span{background:linear-gradient(90deg,#ffc1dc,#d8c1ff,#a5fff0);-webkit-background-clip:text;background-clip:text}
+.eyebrow,.welcome p{color:#f3c9dd}
+.suggestion{background:#ffffff16;border-color:#ffffff38;color:#fff0f7;backdrop-filter:blur(16px)}.suggestion:hover{background:#ffffff25;border-color:#ffd3e7}
+.suggestion small,.suggestion-arrow{color:#e8bdd1}
+.msg.user{background:linear-gradient(135deg,#f36ba6,#a65ac0);border-color:#ffffff55}.msg.assistant{background:#fff1f51b;border-color:#ffffff35;color:#fff0f7;backdrop-filter:blur(16px)}
+.composer{background:#24152fc9;border-color:#ffffff45}.composer textarea{color:#fff4fa}.composer textarea::placeholder{color:#d3a9c1}.composer-area footer,.composer-hint{color:#e5bfd2}
+.send-btn{background:linear-gradient(135deg,#ff9dc4,#bb9cff);color:#391a3d}
+@media(prefers-reduced-motion:reduce){body:before,.welcome-orb,.welcome-orb:before,.welcome-orb:after{animation:none}}
