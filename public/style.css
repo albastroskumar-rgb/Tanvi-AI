@@ -82,3 +82,12 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 .logo-orb img{width:100%;height:100%;object-fit:cover;border-radius:32%;box-shadow:0 0 25px #ff9bcf99}
 .logo-orb span{display:none}
 @media(prefers-reduced-motion:reduce){.boot-name,.boot-logo-wrap,.boot-logo,.boot-stars,.boot-loading i,.logo-orb{animation:none}.boot-name{display:none}.boot-logo-wrap{opacity:1;transform:none}.boot-splash{animation:none}}
+
+/* Minimal floating face: two eyes follow the user's pointer */
+.welcome-orb.eye-orb{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:13px;position:relative;background:radial-gradient(circle at 34% 27%,#fff9 0 5%,transparent 23%),linear-gradient(145deg,#ffb8d3 0%,#f45b9c 48%,#a94dc0 100%);border:2px solid #ffffffbd;box-shadow:0 0 22px #ff80b9b8,0 0 52px #d65cc080,inset 0 0 18px #ffffff65;animation:eyeOrbFloat 3.5s ease-in-out infinite}
+.welcome-orb.eye-orb:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid #ffd8ebaa;animation:orbPulse 3s ease-out infinite}
+.welcome-orb.eye-orb:after{content:"";position:absolute;inset:-17px;border-radius:50%;border:1px solid #e5bfff66;animation:orbPulse 3s ease-out 1.4s infinite}
+.eye-orb .eye{width:23px;height:29px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 10px #ffffff9c;overflow:hidden;position:relative}
+.eye-orb .eye i{display:block;width:11px;height:15px;border-radius:50%;background:#21152f;box-shadow:0 0 7px #2df5ff;transform:translate(0,0);transition:transform .09s ease-out}
+@keyframes eyeOrbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:760px){.welcome-orb.eye-orb{width:82px;height:82px;gap:11px}.eye-orb .eye{width:21px;height:26px}}
