@@ -1,5 +1,13 @@
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 
+function isComplexQuestion(text) {
+  const value = String(text || "").trim();
+  const words = value.split(/\s+/).filter(Boolean).length;
+  const hasMultipleParts = /\b(also|compare|difference|analyze|analyse|explain|steps|step by step|plan|why|how|pros and cons|advantages|disadvantages|because|detail|detailed)\b/i.test(value);
+  const hasSeveralQuestions = (value.match(/[?？]/g) || []).length > 1;
+  return words > 35 || value.length > 220 || hasMultipleParts || hasSeveralQuestions;
+}
+
 async function chatHandler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Use POST." });
   try {
@@ -7,14 +15,26 @@ async function chatHandler(req, res) {
     if (!key) return res.status(500).json({ error: "Gemini API key is not configured on the server." });
     const { messages = [], image } = req.body || {};
     if (!Array.isArray(messages) || !messages.length) return res.status(400).json({ error: "Please enter a message." });
+
+    const last = messages[messages.length - 1];
+    const question = String(last.content || "");
+    const complex = isComplexQuestion(question);
+    const systemInstruction = complex
+      ? "You are Tanvi AI, a helpful and capable assistant. For complex, long, multi-part, or technical questions, take extra care to understand every requirement, check your reasoning, and give a well-organized, accurate answer with useful details and steps. Think through the problem privately; do not reveal hidden chain-of-thought. Ask a clarifying question only when essential. Avoid unnecessary filler."
+      : "You are Tanvi AI, a friendly and fast assistant. For simple or short questions, respond quickly and directly in a few clear sentences. Do not over-explain. Match the user's language and tone. If a simple question needs a little context, include only what is useful.";
+
     const genAI = new GoogleGenerativeAI(key);
-    const model = genAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite" });
+    const model = genAI.getGenerativeModel({
+      model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+      systemInstruction,
+      generationConfig: { maxOutputTokens: complex ? 4096 : 768 }
+    });
+
     const history = messages.slice(0, -1).map(m => ({
       role: m.role === "assistant" ? "model" : "user",
       parts: [{ text: String(m.content || "") }]
     }));
-    const last = messages[messages.length - 1];
-    const parts = [{ text: String(last.content || "") }];
+    const parts = [{ text: question }];
     if (image && image.data && image.mimeType) parts.push({ inlineData: { data: image.data, mimeType: image.mimeType } });
     const chat = model.startChat({ history });
     const result = await chat.sendMessage(parts);
