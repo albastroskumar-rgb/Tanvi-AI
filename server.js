@@ -17,7 +17,16 @@ async function chatHandler(req, res) {
     if (!Array.isArray(messages) || !messages.length) return res.status(400).json({ error: "Please enter a message." });
 
     const last = messages[messages.length - 1];
-    const question = String(last.content || "");
+    const question = String(last.content || "").trim();
+    // Reply to greetings and common acknowledgements locally so they do not wait for Gemini.
+    const quickReplies = [
+      [/^(hi|hii|hello|hey|helo|good morning|good afternoon|good evening)[!. ]*$/i, "Hey! 😊 How can I help you?"],
+      [/^(thanks|thank you|thx|shukriya|dhanyavaad)[!. ]*$/i, "You're welcome! 😊"],
+      [/^(ok|okay|acha|achha|theek hai|thik hai)[!. ]*$/i, "Great! 😊"],
+      [/^(bye|goodbye|see you)[!. ]*$/i, "Bye! Take care. 👋"]
+    ];
+    const quick = quickReplies.find(([pattern]) => pattern.test(question));
+    if (quick && !image) return res.status(200).json({ reply: quick[1] });
     const complex = isComplexQuestion(question);
     const systemInstruction = complex
       ? "You are Tanvi AI, a helpful and capable assistant. For complex, long, multi-part, or technical questions, take extra care to understand every requirement, check your reasoning, and give a well-organized, accurate answer with useful details and steps. Think through the problem privately; do not reveal hidden chain-of-thought. Ask a clarifying question only when essential. Avoid unnecessary filler."
