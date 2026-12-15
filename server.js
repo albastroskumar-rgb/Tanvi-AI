@@ -13,7 +13,7 @@ async function chatHandler(req, res) {
   try {
     const key = process.env.GEMINI_API_KEY;
     if (!key) return res.status(500).json({ error: "Gemini API key is not configured on the server." });
-    const { messages = [], image } = req.body || {};
+    const { messages = [], image, memory = "" } = req.body || {};
     if (!Array.isArray(messages) || !messages.length) return res.status(400).json({ error: "Please enter a message." });
 
     const last = messages[messages.length - 1];
@@ -28,9 +28,11 @@ async function chatHandler(req, res) {
     const quick = quickReplies.find(([pattern]) => pattern.test(question));
     if (quick && !image) return res.status(200).json({ reply: quick[1] });
     const complex = isComplexQuestion(question);
-    const systemInstruction = complex
+    const memoryContext = String(memory || "").trim();
+    const memoryInstruction = memoryContext ? "\n\nUser memory notes (use only when relevant): " + memoryContext : "";
+    const systemInstruction = (complex
       ? "You are Tanvi AI, a helpful and capable assistant. For complex, long, multi-part, or technical questions, take extra care to understand every requirement, check your reasoning, and give a well-organized, accurate answer with useful details and steps. Think through the problem privately; do not reveal hidden chain-of-thought. Ask a clarifying question only when essential. Avoid unnecessary filler."
-      : "You are Tanvi AI, a friendly and fast assistant. For simple or short questions, respond quickly and directly in a few clear sentences. Do not over-explain. Match the user's language and tone. If a simple question needs a little context, include only what is useful.";
+      : "You are Tanvi AI, a friendly and fast assistant. For simple or short questions, respond quickly and directly in a few clear sentences. Do not over-explain. Match the user's language and tone. If a simple question needs a little context, include only what is useful.") + memoryInstruction;
 
     const genAI = new GoogleGenerativeAI(key);
     const model = genAI.getGenerativeModel({
