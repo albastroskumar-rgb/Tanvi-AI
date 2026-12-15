@@ -1,1 +1,61 @@
-const form=document.getElementById("form");const box=document.getElementById("prompt");const list=document.getElementById("messages");let history=[];function add(role,text){const d=document.createElement("div");d.className="msg "+role;d.textContent=text;list.appendChild(d);d.scrollIntoView({behavior:"smooth",block:"end"});}form.addEventListener("submit",async e=>{e.preventDefault();const text=box.value.trim();if(!text)return;box.value="";document.getElementById("welcome").style.display="none";history.push({role:"user",content:text});add("user",text);const b=document.getElementById("send");b.disabled=true;try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Request failed");history.push({role:"assistant",content:data.reply});add("assistant",data.reply);}catch(err){add("assistant","Error: "+err.message);}finally{b.disabled=false;box.focus();}});box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+const form=document.getElementById("form");
+const box=document.getElementById("prompt");
+const list=document.getElementById("messages");
+const welcome=document.getElementById("welcome");
+const send=document.getElementById("send");
+let history=[];
+const MEMORY_KEY="tanvi_ai_memory_v1";
+const memoryBox=document.getElementById("memoryNotes");
+const memoryStatus=document.getElementById("memoryStatus");
+memoryBox.value=localStorage.getItem(MEMORY_KEY)||"";
+document.getElementById("saveMemory").addEventListener("click",()=>{
+  localStorage.setItem(MEMORY_KEY,memoryBox.value.trim());
+  memoryStatus.textContent="Saved on this device ✓";
+});
+function add(role,text){
+  const d=document.createElement("div");
+  d.className="msg "+role;
+  d.textContent=text;
+  list.appendChild(d);
+  d.scrollIntoView({behavior:"smooth",block:"end"});
+}
+async function sendMessage(text){
+  text=String(text||"").trim();
+  if(!text||send.disabled)return;
+  box.value="";
+  welcome.style.display="none";
+  history.push({role:"user",content:text});
+  add("user",text);
+  send.disabled=true;
+  const pending=document.createElement("div");
+  pending.className="msg assistant";
+  pending.textContent="Tanvi is thinking…";
+  list.appendChild(pending);
+  try{
+    const r=await fetch("/api/chat",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({messages:history,memory:localStorage.getItem(MEMORY_KEY)||""})
+    });
+    const data=await r.json();
+    if(!r.ok)throw new Error(data.error||"Request failed");
+    pending.remove();
+    history.push({role:"assistant",content:data.reply});
+    add("assistant",data.reply);
+  }catch(err){
+    pending.remove();
+    add("assistant","Sorry, I couldn't reply: "+err.message);
+  }finally{send.disabled=false;box.focus();}
+}
+form.addEventListener("submit",e=>{e.preventDefault();sendMessage(box.value);});
+box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+document.querySelectorAll(".suggestion").forEach(button=>button.addEventListener("click",()=>sendMessage(button.dataset.prompt)));
+document.getElementById("newChat").addEventListener("click",()=>{
+  history=[];list.replaceChildren();welcome.style.display="";box.focus();
+  document.getElementById("sidebar").classList.remove("open");
+});
+document.getElementById("clearChat").addEventListener("click",()=>{
+  history=[];list.replaceChildren();welcome.style.display="";
+});
+document.getElementById("openSidebar").addEventListener("click",()=>document.getElementById("sidebar").classList.add("open"));
+document.getElementById("closeSidebar").addEventListener("click",()=>document.getElementById("sidebar").classList.remove("open"));
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();document.getElementById("newChat").click();}});
