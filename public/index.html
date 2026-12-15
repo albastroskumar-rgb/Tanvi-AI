@@ -1,1 +1,58 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tanvi AI</title><link rel="stylesheet" href="/style.css"></head><body><main><header><div class="logo">T</div><div><h2>Tanvi AI</h2><small>Your AI companion</small></div></header><section id="chat"><div id="welcome"><h1>Hello, I am <span>Tanvi AI</span> ✨</h1><p>Ask me anything.</p></div><div id="messages"></div></section><form id="form"><textarea id="prompt" rows="1" placeholder="Message Tanvi AI..." required></textarea><button id="send">➤</button></form><footer>AI can make mistakes. Check important information.</footer></main><script src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>Tanvi AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><div class="brand-mark">T</div><span>Tanvi <b>AI</b></span><button class="icon-btn mobile-close" id="closeSidebar" aria-label="Close menu">×</button></div>
+      <button class="new-chat" id="newChat"><span>＋</span> New chat <kbd>Ctrl K</kbd></button>
+      <div class="side-label">YOUR SPACE</div>
+      <button class="side-link active"><span>◷</span> Recent chats</button>
+      <div class="history-list" id="historyList"><div class="history-empty">Your conversations will appear here.</div></div>
+      <div class="sidebar-bottom"><div class="profile-avatar">K</div><div class="profile-copy"><b>Tanvi AI</b><small>Personal assistant</small></div><span class="status-dot"></span></div>
+    </aside>
+
+    <main class="main-panel">
+      <div class="topbar">
+        <button class="icon-btn menu-btn" id="openSidebar" aria-label="Open menu">☰</button>
+        <div class="top-title">New conversation <span class="model-pill"><i></i> Gemini</span></div>
+        <button class="top-action" id="clearChat" title="Clear conversation">↻ <span>Reset</span></button>
+      </div>
+
+      <section class="chat-scroll" id="chat">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb"><span>T</span><i></i></div>
+          <div class="eyebrow">YOUR CREATIVE AI COMPANION</div>
+          <h1>Hey there! What’s on<br>your <span>mind today?</span></h1>
+          <p>Ask anything, explore ideas, or make something amazing.<br>I'm here to help you get it done.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Give me 5 creative project ideas"><span class="suggestion-icon purple">✦</span><span><b>Brainstorm ideas</b><small>Fresh ideas for anything</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Explain a difficult topic in simple words"><span class="suggestion-icon blue">⌘</span><span><b>Learn something</b><small>Make complex things simple</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Help me write a professional email"><span class="suggestion-icon orange">✎</span><span><b>Write with me</b><small>Turn thoughts into words</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Help me build a website step by step"><span class="suggestion-icon green">⌘</span><span><b>Build a project</b><small>Plan it and make it real</small></span><span class="suggestion-arrow">↗</span></button>
+          </div>
+        </div>
+        <div id="messages" class="messages"></div>
+      </section>
+
+      <div class="composer-area">
+        <form id="form" class="composer">
+          <textarea id="prompt" rows="1" placeholder="Message Tanvi AI..." required></textarea>
+          <div class="composer-bottom"><span class="composer-hint">↵ Send <span>·</span> Shift + ↵ New line</span><button id="send" class="send-btn" aria-label="Send message">↑</button></div>
+        </form>
+        <footer>Tanvi AI can make mistakes. Double-check important information.</footer>
+      </div>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
