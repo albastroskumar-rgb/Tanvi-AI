@@ -59,3 +59,26 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 .composer{background:#24152fc9;border-color:#ffffff45}.composer textarea{color:#fff4fa}.composer textarea::placeholder{color:#d3a9c1}.composer-area footer,.composer-hint{color:#e5bfd2}
 .send-btn{background:linear-gradient(135deg,#ff9dc4,#bb9cff);color:#391a3d}
 @media(prefers-reduced-motion:reduce){body:before,.welcome-orb,.welcome-orb:before,.welcome-orb:after{animation:none}}
+
+
+/* Animated Tanvi startup intro */
+.boot-splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,#ff35b5 0%,#e84ac1 28%,#b77bd7 63%,#f4c7e8 100%);animation:splashFade .8s ease 3.9s forwards}
+.boot-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff 99%,transparent),radial-gradient(2px 2px at 78% 23%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 34% 72%,#fff 99%,transparent),radial-gradient(2px 2px at 88% 78%,#fff 99%,transparent),radial-gradient(1px 1px at 55% 12%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 20% 83%,#fff 99%,transparent);animation:splashSparkle 2s ease-in-out infinite alternate}
+.boot-name{position:absolute;color:#fff;font:800 clamp(44px,10vw,76px)/1 Manrope,sans-serif;letter-spacing:.22em;text-indent:.22em;text-shadow:0 0 24px #fff,0 0 65px #ffddf4;animation:nameIntro 1.35s cubic-bezier(.2,.8,.2,1) forwards}
+.boot-logo-wrap{display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(25px) scale(.72);animation:logoIntro 1.1s cubic-bezier(.16,.85,.24,1) 1.25s forwards;z-index:1}
+.boot-logo{width:min(55vw,270px);height:min(55vw,270px);object-fit:cover;border-radius:32%;box-shadow:0 0 28px #fff9,0 0 75px #ffb3e8,0 18px 60px #6c1b7180;animation:logoBreathe 2.4s ease-in-out 2.4s infinite}
+.boot-credit{margin-top:17px;color:#fff;font:500 14px Manrope,sans-serif;letter-spacing:2px;text-shadow:0 2px 12px #8d176b}
+.boot-credit strong{font-weight:800}
+.boot-loading{position:absolute;bottom:12%;display:flex;gap:7px}
+.boot-loading i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:loadingDot .8s ease-in-out infinite alternate}
+.boot-loading i:nth-child(2){animation-delay:.2s}.boot-loading i:nth-child(3){animation-delay:.4s}
+@keyframes nameIntro{0%{opacity:0;transform:scale(.65);filter:blur(12px)}25%{opacity:1;transform:scale(1);filter:blur(0)}72%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.2);filter:blur(8px)}}
+@keyframes logoIntro{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes logoBreathe{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.045);filter:brightness(1.12)}}
+@keyframes splashSparkle{from{opacity:.45}to{opacity:1}}
+@keyframes loadingDot{from{opacity:.35;transform:translateY(0)}to{opacity:1;transform:translateY(-5px)}}
+@keyframes splashFade{to{opacity:0;visibility:hidden;pointer-events:none}}
+.logo-orb{width:112px;height:112px;border-radius:32px;background:transparent;box-shadow:0 0 28px #ff6ea888,0 0 65px #a78aff66;overflow:visible}
+.logo-orb img{width:100%;height:100%;object-fit:cover;border-radius:32%;box-shadow:0 0 25px #ff9bcf99}
+.logo-orb span{display:none}
+@media(prefers-reduced-motion:reduce){.boot-name,.boot-logo-wrap,.boot-logo,.boot-stars,.boot-loading i,.logo-orb{animation:none}.boot-name{display:none}.boot-logo-wrap{opacity:1;transform:none}.boot-splash{animation:none}}
