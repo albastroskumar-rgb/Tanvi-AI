@@ -4,6 +4,10 @@ const list=document.getElementById("messages");
 const welcome=document.getElementById("welcome");
 const send=document.getElementById("send");
 const generateImageButton=document.getElementById("generateImage");
+const documentInput=document.getElementById("documentFile");
+const documentStatus=document.getElementById("documentStatus");
+const attachDocumentButton=document.getElementById("attachDocument");
+let uploadedDocument=null;
 let history=[];
 const MEMORY_KEY="tanvi_ai_memory_v1";
 const memoryBox=document.getElementById("memoryNotes");
@@ -82,7 +86,7 @@ async function sendMessage(text){
   try{
     const r=await fetch("/api/chat",{
       method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({messages:history,memory:localStorage.getItem(MEMORY_KEY)||""})
+      body:JSON.stringify({messages:history,memory:localStorage.getItem(MEMORY_KEY)||"",documentText:uploadedDocument ? uploadedDocument.text : ""})
     });
     const data=await r.json();
     if(!r.ok)throw new Error(data.error||"Request failed");
@@ -95,15 +99,34 @@ async function sendMessage(text){
   }finally{send.disabled=false;box.focus();}
 }
 form.addEventListener("submit",e=>{e.preventDefault();sendMessage(box.value);});
+attachDocumentButton.addEventListener("click",()=>documentInput.click());
+documentInput.addEventListener("change",async()=>{
+  const file=documentInput.files&&documentInput.files[0];
+  if(!file)return;
+  if(file.size>8*1024*1024){documentStatus.textContent="File 8 MB se chhoti honi chahiye.";documentInput.value="";return;}
+  documentStatus.textContent="Reading "+file.name+"…";
+  attachDocumentButton.disabled=true;
+  try{
+    const formData=new FormData();formData.append("file",file);
+    const response=await fetch("/api/document",{method:"POST",body:formData});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||"File read nahi hui.");
+    uploadedDocument=data;
+    documentStatus.textContent="✓ "+data.name+" ready ("+data.characters.toLocaleString()+" characters). Ab iske baare mein poochho.";
+    box.placeholder="Ask Tanvi about "+data.name+"…";
+    box.focus();
+  }catch(err){documentStatus.textContent="File error: "+err.message;uploadedDocument=null;}
+  finally{attachDocumentButton.disabled=false;documentInput.value="";}
+});
 generateImageButton.addEventListener("click",generateImage);
 box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
 document.querySelectorAll(".suggestion").forEach(button=>button.addEventListener("click",()=>sendMessage(button.dataset.prompt)));
 document.getElementById("newChat").addEventListener("click",()=>{
-  history=[];list.replaceChildren();welcome.style.display="";box.focus();
+  history=[];list.replaceChildren();welcome.style.display="";uploadedDocument=null;documentStatus.textContent="";box.placeholder="Message Tanvi AI...";box.focus();
   document.getElementById("sidebar").classList.remove("open");
 });
 document.getElementById("clearChat").addEventListener("click",()=>{
-  history=[];list.replaceChildren();welcome.style.display="";
+  history=[];list.replaceChildren();welcome.style.display="";uploadedDocument=null;documentStatus.textContent="";box.placeholder="Message Tanvi AI...";
 });
 document.getElementById("openSidebar").addEventListener("click",()=>document.getElementById("sidebar").classList.add("open"));
 document.getElementById("closeSidebar").addEventListener("click",()=>document.getElementById("sidebar").classList.remove("open"));
