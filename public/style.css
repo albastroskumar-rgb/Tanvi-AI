@@ -107,3 +107,7 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 .document-status{min-height:0;padding:0 5px;color:#f5cadd;font-size:11px;line-height:1.5}
 .document-status:not(:empty){padding-top:8px}
 @media(max-width:480px){.composer-hint{display:none}.attach-btn{padding:8px}}
+
+
+.image-download{display:inline-flex;align-items:center;justify-content:center;margin:12px 2px 2px;padding:9px 15px;border:1px solid #ffffff55;border-radius:11px;background:linear-gradient(135deg,#8e75d5,#e96ca7);color:#fff;text-decoration:none;font:700 12px 'DM Sans',sans-serif;box-shadow:0 5px 15px #a85cc044;transition:transform .15s,filter .15s}
+.image-download:hover{filter:brightness(1.1);transform:translateY(-1px)}
