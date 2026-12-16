@@ -111,3 +111,12 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 
 .image-download{display:inline-flex;align-items:center;justify-content:center;margin:12px 2px 2px;padding:9px 15px;border:1px solid #ffffff55;border-radius:11px;background:linear-gradient(135deg,#8e75d5,#e96ca7);color:#fff;text-decoration:none;font:700 12px 'DM Sans',sans-serif;box-shadow:0 5px 15px #a85cc044;transition:transform .15s,filter .15s}
 .image-download:hover{filter:brightness(1.1);transform:translateY(-1px)}
+
+
+.image-pending{width:min(100%,430px)}
+.image-wait-title{font-weight:700;color:#ffe5f2;margin:1px 0 12px}
+.snake-wait{margin-top:10px;padding:12px;border:1px solid #ffffff35;border-radius:16px;background:linear-gradient(145deg,#ffffff12,#ffffff08);width:min(100%,390px)}
+.snake-title{font-size:12px;font-weight:700;color:#ffe7f2;margin-bottom:8px}
+.snake-meta{display:flex;justify-content:space-between;gap:8px;color:#e9c0d5;font-size:10px;margin-bottom:8px}
+.snake-board{display:block;width:100%;height:auto;aspect-ratio:10/7;border:1px solid #ffffff2c;border-radius:10px;background:#21152f;touch-action:none}
+.snake-restart{margin-top:9px;border:1px solid #ffffff40;border-radius:10px;padding:8px 12px;background:linear-gradient(135deg,#8e75d5,#e96ca7);color:white;font:700 11px 'DM Sans';cursor:pointer}
