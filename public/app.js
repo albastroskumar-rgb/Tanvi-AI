@@ -74,16 +74,21 @@ function add(role,text){
 async function sendMessage(text){
   text=String(text||"").trim();
   if(!text||send.disabled)return;
-  // Route direct image requests to the image API instead of asking Gemini for text.
-  const imageCommand=/^(?:please\\s+)?(?:make|maek|create|generate|draw|design)\\s+(?:me\\s+)?(?:an?\\s+)?(?:image|iamge|picture|pic|photo)\\b/i;
-  if(imageCommand.test(text)){
-    let imagePrompt=text.replace(imageCommand,"").replace(/^\\s*(?:of|:|-)\\s*/i,"").trim();
+  // Detect image requests even when users put "image" at the end or misspell it.
+  const asksForImage = /\\b(?:image|iamge|imgae|iamg|picture|pic|photo)\\b/i.test(text)
+    && /\\b(?:make|maek|create|generate|draw|design)\\b/i.test(text);
+  if(asksForImage){
+    let imagePrompt=text
+      .replace(/\\b(?:please|can you|could you|make|maek|create|generate|draw|design|me|an|a|the|image|iamge|imgae|iamg|picture|pic|photo)\\b/gi," ")
+      .replace(/\\b(?:of|for)\\b/gi," ")
+      .replace(/[:,-]/g," ")
+      .replace(/\\s+/g," ").trim();
     if(!imagePrompt){
-      const previous=history.slice().reverse().find(item=>item.role==="user"&&!imageCommand.test(String(item.content||"")));
+      const previous=history.slice().reverse().find(item=>item.role==="user");
       imagePrompt=previous?String(previous.content||"").trim():"";
     }
     if(!imagePrompt){
-      add("assistant","Bilkul! 😊 Kaunsi image banani hai? Uska description likho, jaise: a cute baby panda under a cherry blossom tree.");
+      add("assistant","Bilkul! 😊 Kaunsi image banani hai? Description likho, jaise: a cute panda sitting under a cherry blossom tree.");
       return;
     }
     return generateImage(imagePrompt);
