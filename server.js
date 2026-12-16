@@ -57,4 +57,35 @@ async function chatHandler(req, res) {
     return res.status(500).json({ error: err.message || "Gemini request failed." });
   }
 }
-module.exports = { chatHandler };
+
+async function imageHandler(req, res) {
+  if (req.method !== "POST") return res.status(405).json({ error: "Use POST." });
+  try {
+    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+    if (!accountId || !apiToken) {
+      return res.status(503).json({ error: "Image generation is not configured yet. Add CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN in Render Environment." });
+    }
+    const prompt = String((req.body || {}).prompt || "").trim();
+    if (!prompt) return res.status(400).json({ error: "Please describe the image you want." });
+    if (prompt.length > 1800) return res.status(400).json({ error: "Please keep the image description under 1,800 characters." });
+
+    const endpoint = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/ai/run/@cf/black-forest-labs/flux-1-schnell`;
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${apiToken}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt, steps: 4 })
+    });
+    const payload = await response.json();
+    if (!response.ok || !payload.success || !payload.result || !payload.result.image) {
+      const detail = payload.errors && payload.errors[0] && payload.errors[0].message;
+      throw new Error(detail || "The image service could not generate this image. Please try again.");
+    }
+    return res.status(200).json({ image: "data:image/jpeg;base64," + payload.result.image });
+  } catch (err) {
+    console.error("Tanvi AI image error:", err);
+    return res.status(500).json({ error: err.message || "Image generation failed." });
+  }
+}
+
+module.exports = { chatHandler, imageHandler };
