@@ -37,6 +37,75 @@ function addImage(dataUri){
   list.appendChild(card);
   card.scrollIntoView({behavior:"smooth",block:"end"});
 }
+function startSnakeGame(container){
+  const wrap=document.createElement("div");
+  wrap.className="snake-wait";
+  const title=document.createElement("div");
+  title.className="snake-title";
+  title.textContent="🐍 Play Snake while Tanvi creates your image";
+  const meta=document.createElement("div");
+  meta.className="snake-meta";
+  const score=document.createElement("span");
+  score.textContent="Score: 0";
+  const hint=document.createElement("span");
+  hint.textContent="Arrow keys / WASD";
+  meta.append(score,hint);
+  const canvas=document.createElement("canvas");
+  canvas.className="snake-board";
+  canvas.width=360;canvas.height=252;
+  canvas.setAttribute("aria-label","Snake game");
+  const ctx=canvas.getContext("2d");
+  const restart=document.createElement("button");
+  restart.type="button";restart.className="snake-restart";restart.textContent="↻ Restart game";
+  wrap.append(title,meta,canvas,restart);
+  container.appendChild(wrap);
+  const cell=18,cols=20,rows=14;
+  let snake,food,dx,dy,nextDx,nextDy,points,timer,active=true;
+  function placeFood(){
+    do{food={x:Math.floor(Math.random()*cols),y:Math.floor(Math.random()*rows)}}
+    while(snake.some(p=>p.x===food.x&&p.y===food.y));
+  }
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#21152f";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle="#ffffff0c";
+    for(let x=0;x<=cols;x++){ctx.beginPath();ctx.moveTo(x*cell,0);ctx.lineTo(x*cell,canvas.height);ctx.stroke()}
+    for(let y=0;y<=rows;y++){ctx.beginPath();ctx.moveTo(0,y*cell);ctx.lineTo(canvas.width,y*cell);ctx.stroke()}
+    ctx.fillStyle="#ff8fbd";ctx.beginPath();ctx.arc(food.x*cell+cell/2,food.y*cell+cell/2,cell*.36,0,Math.PI*2);ctx.fill();
+    snake.forEach((p,i)=>{ctx.fillStyle=i===0?"#b9fff0":"#f47eae";ctx.beginPath();ctx.roundRect(p.x*cell+2,p.y*cell+2,cell-4,cell-4,6);ctx.fill()});
+  }
+  function reset(){
+    snake=[{x:7,y:7},{x:6,y:7},{x:5,y:7}];dx=1;dy=0;nextDx=1;nextDy=0;points=0;
+    score.textContent="Score: 0";placeFood();draw();
+    if(timer)clearInterval(timer);
+    timer=setInterval(tick,125);
+  }
+  function tick(){
+    if(!active)return;
+    dx=nextDx;dy=nextDy;
+    const head={x:snake[0].x+dx,y:snake[0].y+dy};
+    if(head.x<0||head.x>=cols||head.y<0||head.y>=rows||snake.some(p=>p.x===head.x&&p.y===head.y)){
+      clearInterval(timer);ctx.fillStyle="#fff";ctx.font="bold 18px sans-serif";ctx.textAlign="center";ctx.fillText("Game over — Restart!",canvas.width/2,canvas.height/2);return;
+    }
+    snake.unshift(head);
+    if(head.x===food.x&&head.y===food.y){points++;score.textContent="Score: "+points;placeFood()}
+    else snake.pop();
+    draw();
+  }
+  function keyHandler(e){
+    const keys={ArrowUp:[0,-1],w:[0,-1],W:[0,-1],ArrowDown:[0,1],s:[0,1],S:[0,1],ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],ArrowRight:[1,0],d:[1,0],D:[1,0]};
+    const v=keys[e.key];if(!v||!active)return;
+    if(v[0]!==-dx||v[1]!==-dy){nextDx=v[0];nextDy=v[1];e.preventDefault()}
+  }
+  document.addEventListener("keydown",keyHandler);
+  restart.addEventListener("click",reset);
+  reset();
+  return ()=>{
+    active=false;clearInterval(timer);document.removeEventListener("keydown",keyHandler);
+    wrap.remove();
+  };
+}
+
 async function generateImage(requestedPrompt){
   const prompt=String(requestedPrompt===undefined?box.value:requestedPrompt||"").trim();
   if(!prompt||generateImageButton.disabled)return;
@@ -47,9 +116,13 @@ async function generateImage(requestedPrompt){
   generateImageButton.disabled=true;
   send.disabled=true;
   const pending=document.createElement("div");
-  pending.className="msg assistant";
-  pending.textContent="Tanvi is creating your image…";
+  pending.className="msg assistant image-pending";
+  const waitingTitle=document.createElement("div");
+  waitingTitle.className="image-wait-title";
+  waitingTitle.textContent="✧ Tanvi is creating your image…";
+  pending.appendChild(waitingTitle);
   list.appendChild(pending);
+  const stopSnake=startSnakeGame(pending);
   try{
     const response=await fetch("/api/image",{
       method:"POST",headers:{"Content-Type":"application/json"},
@@ -65,6 +138,7 @@ async function generateImage(requestedPrompt){
     add("assistant","Image generate nahi ho payi: "+err.message);
     history.push({role:"assistant",content:"Image generation failed: "+err.message});
   }finally{
+    stopSnake();
     generateImageButton.disabled=false;
     send.disabled=false;
     box.focus();
