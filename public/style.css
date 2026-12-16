@@ -101,3 +101,9 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 .image-caption{font-size:12px;font-weight:700;color:#ffe5f2;margin:2px 2px 10px}
 .image-message img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;border-radius:13px;border:1px solid #ffffff40}
 @media(max-width:420px){.image-btn{padding:0 9px;font-size:10px}.composer-bottom{gap:7px}}
+
+.attach-btn{border:1px solid #ffffff45;background:#ffffff14;color:#ffeaf3;border-radius:11px;padding:8px 11px;font:600 11px 'DM Sans';cursor:pointer;margin-right:7px}
+.attach-btn:disabled{opacity:.5;cursor:wait}
+.document-status{min-height:0;padding:0 5px;color:#f5cadd;font-size:11px;line-height:1.5}
+.document-status:not(:empty){padding-top:8px}
+@media(max-width:480px){.composer-hint{display:none}.attach-btn{padding:8px}}
