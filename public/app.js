@@ -75,14 +75,14 @@ async function sendMessage(text){
   text=String(text||"").trim();
   if(!text||send.disabled)return;
   // Detect image requests even when users put "image" at the end or misspell it.
-  const asksForImage = /\\b(?:image|iamge|imgae|iamg|picture|pic|photo)\\b/i.test(text)
-    && /\\b(?:make|maek|create|generate|draw|design)\\b/i.test(text);
+  const asksForImage = /\b(?:image|iamge|imgae|iamg|picture|pic|photo)\b/i.test(text)
+    && /\b(?:make|maek|create|generate|draw|design)\b/i.test(text);
   if(asksForImage){
     let imagePrompt=text
-      .replace(/\\b(?:please|can you|could you|make|maek|create|generate|draw|design|me|an|a|the|image|iamge|imgae|iamg|picture|pic|photo)\\b/gi," ")
-      .replace(/\\b(?:of|for)\\b/gi," ")
+      .replace(/\b(?:please|can you|could you|make|maek|create|generate|draw|design|me|an|a|the|image|iamge|imgae|iamg|picture|pic|photo)\b/gi," ")
+      .replace(/\b(?:of|for)\b/gi," ")
       .replace(/[:,-]/g," ")
-      .replace(/\\s+/g," ").trim();
+      .replace(/\s+/g," ").trim();
     if(!imagePrompt){
       const previous=history.slice().reverse().find(item=>item.role==="user");
       imagePrompt=previous?String(previous.content||"").trim():"";
