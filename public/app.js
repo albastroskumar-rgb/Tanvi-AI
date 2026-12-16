@@ -124,7 +124,7 @@ async function generateImage(requestedPrompt){
   list.appendChild(pending);
   const stopSnake=startSnakeGame(pending);
   try{
-    const response=await fetch("/api/image",{
+    const response=await fetch("https://tanvi-ai.onrender.com/api/image",{
       method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({prompt})
     });
@@ -181,7 +181,7 @@ async function sendMessage(text){
   pending.textContent="Tanvi is thinking…";
   list.appendChild(pending);
   try{
-    const r=await fetch("/api/chat",{
+    const r=await fetch("https://tanvi-ai.onrender.com/api/chat",{
       method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({messages:history,memory:localStorage.getItem(MEMORY_KEY)||"",documentText:uploadedDocument ? uploadedDocument.text : ""})
     });
@@ -205,7 +205,7 @@ documentInput.addEventListener("change",async()=>{
   attachDocumentButton.disabled=true;
   try{
     const formData=new FormData();formData.append("file",file);
-    const response=await fetch("/api/document",{method:"POST",body:formData});
+    const response=await fetch("https://tanvi-ai.onrender.com/api/document",{method:"POST",body:formData});
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||"File read nahi hui.");
     uploadedDocument=data;
