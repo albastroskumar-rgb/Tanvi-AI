@@ -91,3 +91,13 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 .eye-orb .eye i{display:block;width:11px;height:15px;border-radius:50%;background:#21152f;box-shadow:0 0 7px #2df5ff;transform:translate(0,0);transition:transform .09s ease-out}
 @keyframes eyeOrbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(max-width:760px){.welcome-orb.eye-orb{width:82px;height:82px;gap:11px}.eye-orb .eye{width:21px;height:26px}}
+
+/* Image creation controls and generated image cards */
+.image-btn{height:36px;padding:0 13px;border:1px solid #ffffff50;border-radius:13px;background:linear-gradient(135deg,#8e75d5,#e96ca7);color:#fff;font:700 11px 'DM Sans';cursor:pointer;box-shadow:0 6px 16px #a85cc044;white-space:nowrap}
+.image-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.image-btn:disabled{opacity:.5;cursor:wait;transform:none}
+.image-message{width:min(100%,520px);padding:12px!important}
+.image-message:before{display:none!important}
+.image-caption{font-size:12px;font-weight:700;color:#ffe5f2;margin:2px 2px 10px}
+.image-message img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;border-radius:13px;border:1px solid #ffffff40}
+@media(max-width:420px){.image-btn{padding:0 9px;font-size:10px}.composer-bottom{gap:7px}}
