@@ -59,7 +59,9 @@
       <div class="composer-area">
         <form id="form" class="composer">
           <textarea id="prompt" rows="1" placeholder="Message Tanvi AI..." required></textarea>
-          <div class="composer-bottom"><span class="composer-hint">↵ Send <span>·</span> Shift + ↵ New line</span><button id="generateImage" class="image-btn" type="button" title="Generate an image from your prompt">✧ Create image</button><button id="send" class="send-btn" aria-label="Send message">↑</button></div>
+          <input id="documentFile" type="file" accept=".pdf,.docx,.txt" hidden>
+          <div id="documentStatus" class="document-status" aria-live="polite"></div>
+          <div class="composer-bottom"><span class="composer-hint">↵ Send <span>·</span> Shift + ↵ New line</span><button id="attachDocument" class="attach-btn" type="button" title="Upload PDF, DOCX or TXT">＋ File</button><button id="generateImage" class="image-btn" type="button" title="Generate an image from your prompt">✧ Create image</button><button id="send" class="send-btn" aria-label="Send message">↑</button></div>
         </form>
         <footer>Tanvi AI can make mistakes. Double-check important information.</footer>
       </div>
