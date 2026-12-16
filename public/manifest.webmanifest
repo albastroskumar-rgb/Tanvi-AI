@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Tanvi AI",
+  "short_name": "Tanvi AI",
+  "description": "Your personal creative AI assistant.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8dce7",
+  "theme_color": "#f8dce7",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
