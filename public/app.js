@@ -206,8 +206,10 @@ documentInput.addEventListener("change",async()=>{
   try{
     const formData=new FormData();formData.append("file",file);
     const response=await fetch("https://tanvi-ai.onrender.com/api/document",{method:"POST",body:formData});
-    const data=await response.json();
-    if(!response.ok)throw new Error(data.error||"File read nahi hui.");
+    const contentType=response.headers.get("content-type")||"";
+    const data=contentType.includes("application/json") ? await response.json() : {};
+    if(!response.ok)throw new Error(data.error||("Server error ("+response.status+"). Thodi der baad dobara try karo."));
+    if(!data.text)throw new Error(data.error||"File se readable text nahi mila.");
     uploadedDocument=data;
     documentStatus.textContent="✓ "+data.name+" ready ("+data.characters.toLocaleString()+" characters). Ab iske baare mein poochho.";
     box.placeholder="Ask Tanvi about "+data.name+"…";
