@@ -67,6 +67,14 @@
         <section id="pluginsPage" class="plugins-page" hidden>
           <div class="plugins-heading"><div><h2>Plugins</h2><p>Connect your favorite apps to Tanvi AI.</p></div><button type="button" class="plugins-close" id="closePlugins">✕</button></div>
           <div id="pluginNotice" class="plugin-notice" role="status">Choose an app to see its connection status.</div>
+          <section id="githubExplorer" class="github-explorer" hidden>
+            <div class="github-explorer-head"><div><b>GitHub Explorer</b><small>Browse public repositories without signing in.</small></div><button type="button" id="githubBack">Back to plugins</button></div>
+            <form id="githubSearchForm" class="github-search-form">
+              <input id="githubQuery" type="text" placeholder="GitHub username or repository name" autocomplete="off" required>
+              <button type="submit" id="githubSearchButton">Search</button>
+            </form>
+            <div id="githubResults" class="github-results" aria-live="polite">Search a username to see their public repositories, or enter a topic/name to search GitHub.</div>
+          </section>
           <h3>Popular</h3>
           <div class="plugin-grid">
             <article class="plugin-card"><div class="plugin-icon drive">▲</div><div class="plugin-info"><b>Google Drive</b><small>Drive, Docs, Sheets or Slides</small></div><button data-plugin="Google Drive" aria-label="Connect Google Drive">＋</button></article>
