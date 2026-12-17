@@ -148,3 +148,19 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 .plugin-info{min-width:0;flex:1}.plugin-info b,.plugin-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plugin-info b{font-size:13px;font-weight:600}.plugin-info small{font-size:11px;color:#d1b8c7;margin-top:5px}
 .plugin-card button{width:30px;height:30px;flex:0 0 30px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:23px;cursor:pointer}.plugin-card button:hover{background:#ffffff20}
 @media(max-width:650px){.plugin-grid{grid-template-columns:1fr;gap:8px}.plugins-page{padding:10px 5px 30px}}
+
+.github-explorer{margin:16px 0 22px;padding:16px;border:1px solid #ffffff2b;border-radius:15px;background:#160f20aa}
+.github-explorer[hidden]{display:none!important}
+.github-explorer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.github-explorer-head b,.github-explorer-head small{display:block}.github-explorer-head b{font-size:16px;color:#fff}.github-explorer-head small{font-size:11px;color:#d7b9ca;margin-top:4px}
+.github-explorer-head button,.github-search-form button{border:1px solid #ffffff35;border-radius:9px;padding:9px 12px;background:#ffffff16;color:#fff;cursor:pointer;font:600 12px 'DM Sans'}
+.github-search-form{display:flex;gap:8px}
+.github-search-form input{min-width:0;flex:1;border:1px solid #ffffff35;border-radius:9px;padding:11px 12px;background:#100b18;color:#fff;outline:none;font:13px 'DM Sans'}
+.github-search-form input:focus{border-color:#e88abd}
+.github-search-form button{background:linear-gradient(120deg,#8f72d5,#df6ba8);border:0}
+.github-results{display:grid;gap:9px;margin-top:13px;color:#e6d4df;font-size:12px}
+.github-repo{padding:12px;border:1px solid #ffffff20;border-radius:11px;background:#ffffff09}
+.github-repo a{color:#f5b9dc;text-decoration:none;font-size:13px;font-weight:700}.github-repo a:hover{text-decoration:underline}
+.github-repo p{margin:6px 0;color:#d8c4cf;line-height:1.45}
+.github-repo-meta{display:flex;gap:14px;flex-wrap:wrap;color:#c5a9ba;font-size:11px}
+@media(max-width:650px){.github-search-form{flex-direction:column}.github-explorer-head{align-items:flex-start}}
