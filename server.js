@@ -95,6 +95,38 @@ async function imageHandler(req, res) {
 }
 
 
+async function videoHandler(req, res) {
+  if (req.method !== "POST") return res.status(405).json({ error: "Use POST." });
+  try {
+    // Video generation uses a paid third-party model. It stays OFF until the account owner explicitly enables it.
+    if (process.env.ENABLE_VIDEO_GENERATION !== "true") {
+      return res.status(503).json({ error: "Video option is added, but generation is not enabled. It needs account-owner approval because the video model is paid." });
+    }
+    const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+    const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+    if (!accountId || !apiToken) return res.status(503).json({ error: "Video service credentials are not configured on the server." });
+    const prompt = String((req.body || {}).prompt || "").trim();
+    if (!prompt) return res.status(400).json({ error: "Please describe the video you want." });
+    if (prompt.length > 1000) return res.status(400).json({ error: "Please keep the video description under 1,000 characters." });
+    const endpoint = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/ai/run`;
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${apiToken}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "runwayml/gen-4.5", input: { prompt, duration: 5, ratio: "1280:720" } })
+    });
+    const payload = await response.json();
+    const video = payload && payload.result && payload.result.video;
+    if (!response.ok || !video || (payload.state && payload.state !== "Completed")) {
+      const detail = payload.errors && payload.errors[0] && payload.errors[0].message;
+      throw new Error(detail || "The video service could not generate this video. Please try again.");
+    }
+    return res.status(200).json({ video });
+  } catch (err) {
+    console.error("Tanvi AI video error:", err);
+    return res.status(500).json({ error: err.message || "Video generation failed." });
+  }
+}
+
 async function documentHandler(req, res) {
   try {
     const file = req.file;
@@ -120,5 +152,5 @@ async function documentHandler(req, res) {
     return res.status(400).json({ error: err.message || "Could not read this file." });
   }
 }
-module.exports = { chatHandler, imageHandler, documentHandler, upload };
+module.exports = { chatHandler, imageHandler, videoHandler, documentHandler, upload };
 
