@@ -108,13 +108,13 @@
           <textarea id="prompt" rows="1" placeholder="Message Tanvi AI..." required></textarea>
           <input id="documentFile" type="file" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp" hidden>
           <div id="documentStatus" class="document-status" aria-live="polite"></div>
-          <div class="composer-bottom"><span class="composer-hint">↵ Send <span>·</span> Shift + ↵ New line</span><button id="attachDocument" class="attach-btn" type="button" title="Upload PDF, DOCX or TXT">＋ File</button><button id="generateImage" class="image-btn" type="button" title="Generate an image from your prompt">✧ Create image</button><button id="voiceChat" class="voice-btn" type="button">🎤 Talk</button><button id="send" class="send-btn" aria-label="Send message">↑</button></div>
+          <div class="composer-bottom"><span class="composer-hint">↵ Send <span>·</span> Shift + ↵ New line</span><button id="attachDocument" class="attach-btn" type="button" title="Upload PDF, DOCX or TXT">＋ File</button><button id="generateImage" class="image-btn" type="button" title="Generate an image from your prompt">✧ Create image</button><button id="generateVideo" class="video-btn" type="button" title="Generate a short AI video from your prompt">🎬 Create video</button><button id="voiceChat" class="voice-btn" type="button">🎤 Talk</button><button id="send" class="send-btn" aria-label="Send message">↑</button></div>
         </form>
         <footer>Tanvi AI can make mistakes. Double-check important information.</footer>
       </div>
     </main>
   </div>
-  <script src="/app.js?v=plugins2"></script>
+  <script src="/app.js?v=video1"></script>
   <script>
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch((error) => console.warn("Tanvi AI offline support:", error)));
