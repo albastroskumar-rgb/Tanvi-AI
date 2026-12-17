@@ -8,6 +8,7 @@ const documentInput=document.getElementById("documentFile");
 const documentStatus=document.getElementById("documentStatus");
 const attachDocumentButton=document.getElementById("attachDocument");
 let uploadedDocument=null;
+let uploadedImage=null;
 let history=[];
 const MEMORY_KEY="tanvi_ai_memory_v1";
 const memoryBox=document.getElementById("memoryNotes");
@@ -183,7 +184,7 @@ async function sendMessage(text){
   try{
     const r=await fetch("https://tanvi-ai.onrender.com/api/chat",{
       method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({messages:history,memory:localStorage.getItem(MEMORY_KEY)||"",documentText:uploadedDocument ? uploadedDocument.text : ""})
+      body:JSON.stringify({messages:history,memory:localStorage.getItem(MEMORY_KEY)||"",documentText:uploadedDocument ? uploadedDocument.text : "",image:uploadedImage})
     });
     const data=await r.json();
     if(!r.ok)throw new Error(data.error||"Request failed");
@@ -201,8 +202,30 @@ documentInput.addEventListener("change",async()=>{
   const file=documentInput.files&&documentInput.files[0];
   if(!file)return;
   if(file.size>8*1024*1024){documentStatus.textContent="File 8 MB se chhoti honi chahiye.";documentInput.value="";return;}
-  documentStatus.textContent="Reading "+file.name+"…";
   attachDocumentButton.disabled=true;
+  if (file.type && file.type.startsWith("image/")) {
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+      documentStatus.textContent="JPG, PNG ya WEBP image select karo.";
+      attachDocumentButton.disabled=false;documentInput.value="";return;
+    }
+    documentStatus.textContent="Loading image "+file.name+"…";
+    try {
+      const reader=new FileReader();
+      reader.onload=()=>{
+        const dataUrl=String(reader.result||"");
+        const encoded=dataUrl.split(",")[1]||"";
+        if(!encoded){documentStatus.textContent="Image read nahi ho payi.";uploadedImage=null;}
+        else {uploadedImage={data:encoded,mimeType:file.type};uploadedDocument=null;documentStatus.textContent="✓ "+file.name+" ready. Ab image ke baare mein poochho.";}
+        attachDocumentButton.disabled=false;documentInput.value="";
+      };
+      reader.onerror=()=>{documentStatus.textContent="Image read nahi ho payi. Dobara try karo.";attachDocumentButton.disabled=false;documentInput.value="";};
+      reader.readAsDataURL(file);
+    } catch(err) {
+      documentStatus.textContent="Image error: "+err.message;attachDocumentButton.disabled=false;documentInput.value="";
+    }
+    return;
+  }
+  documentStatus.textContent="Reading "+file.name+"…";
   try{
     const formData=new FormData();formData.append("file",file);
     const response=await fetch("https://tanvi-ai.onrender.com/api/document",{method:"POST",body:formData});
@@ -221,7 +244,7 @@ generateImageButton.addEventListener("click",generateImage);
 box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
 document.querySelectorAll(".suggestion").forEach(button=>button.addEventListener("click",()=>sendMessage(button.dataset.prompt)));
 document.getElementById("newChat").addEventListener("click",()=>{
-  history=[];list.replaceChildren();welcome.style.display="";uploadedDocument=null;documentStatus.textContent="";box.placeholder="Message Tanvi AI...";box.focus();
+  history=[];list.replaceChildren();welcome.style.display="";uploadedDocument=null;uploadedImage=null;documentStatus.textContent="";box.placeholder="Message Tanvi AI...";box.focus();
   document.getElementById("sidebar").classList.remove("open");
 });
 document.getElementById("clearChat").addEventListener("click",()=>{
