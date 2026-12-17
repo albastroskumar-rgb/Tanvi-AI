@@ -305,9 +305,60 @@ document.getElementById("closePlugins").addEventListener("click",()=>{
   document.getElementById("messages").hidden=false;
   topTitle.innerHTML='New conversation <span class="model-pill"><i></i> Gemini</span>';
 });
+const githubExplorer=document.getElementById("githubExplorer");
 pluginsPage.querySelectorAll("[data-plugin]").forEach(button=>button.addEventListener("click",()=>{
-  pluginNotice.textContent=button.dataset.plugin+": connection is not set up yet. Secure sign-in and permission setup are required before this app can be used.";
+  if(button.dataset.plugin==="GitHub"){
+    githubExplorer.hidden=false;
+    pluginNotice.textContent="GitHub public repository explorer is ready. Private repositories and write actions need secure sign-in.";
+    document.getElementById("githubQuery").focus();
+    return;
+  }
+  pluginNotice.textContent=button.dataset.plugin+": secure sign-in and permission setup are required before this app can use it.";
 }));
+document.getElementById("githubBack").addEventListener("click",()=>{
+  githubExplorer.hidden=true;
+  pluginNotice.textContent="Choose a plugin to explore.";
+});
+document.getElementById("githubSearchForm").addEventListener("submit",async(event)=>{
+  event.preventDefault();
+  const query=document.getElementById("githubQuery").value.trim();
+  const results=document.getElementById("githubResults");
+  const button=document.getElementById("githubSearchButton");
+  if(!query)return;
+  results.textContent="Searching GitHub…";
+  button.disabled=true;
+  try{
+    let response,data,items=[];
+    if(query.includes("/")&&!query.includes(" ")){
+      response=await fetch("https://api.github.com/repos/"+query.split("/").map(encodeURIComponent).join("/"),{headers:{Accept:"application/vnd.github+json"}});
+      data=await response.json();
+      if(!response.ok)throw new Error(data.message||"Repository not found.");
+      items=[data];
+    }else{
+      const isUsername=/^[A-Za-z0-9-]+$/.test(query);
+      const url=isUsername
+        ?"https://api.github.com/users/"+encodeURIComponent(query)+"/repos?sort=updated&per_page=20"
+        :"https://api.github.com/search/repositories?q="+encodeURIComponent(query)+"&sort=stars&per_page=20";
+      response=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});
+      data=await response.json();
+      if(!response.ok)throw new Error(data.message||"GitHub search failed.");
+      items=Array.isArray(data)?data:(data.items||[]);
+    }
+    if(!items.length){results.textContent="No public repositories found. Check the username or search words.";return;}
+    results.replaceChildren();
+    items.forEach(repo=>{
+      const card=document.createElement("article");card.className="github-repo";
+      const link=document.createElement("a");link.href=repo.html_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=repo.full_name;
+      const desc=document.createElement("p");desc.textContent=repo.description||"No description provided.";
+      const meta=document.createElement("div");meta.className="github-repo-meta";
+      const stars=document.createElement("span");stars.textContent="★ "+Number(repo.stargazers_count||0).toLocaleString();
+      const lang=document.createElement("span");lang.textContent=repo.language||"Language not specified";
+      const branch=document.createElement("span");branch.textContent="Branch: "+(repo.default_branch||"—");
+      meta.append(stars,lang,branch);card.append(link,desc,meta);results.append(card);
+    });
+  }catch(error){results.textContent="GitHub error: "+(error.message||"Please try again later.");}
+  finally{button.disabled=false;}
+});
 document.getElementById("sideMore").addEventListener("click",()=>{
   const memory=document.querySelector(".memory-card");
   const owner=document.querySelector(".owner-card");
