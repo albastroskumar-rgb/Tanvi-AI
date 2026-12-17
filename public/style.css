@@ -120,3 +120,14 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 .snake-meta{display:flex;justify-content:space-between;gap:8px;color:#e9c0d5;font-size:10px;margin-bottom:8px}
 .snake-board{display:block;width:100%;height:auto;aspect-ratio:10/7;border:1px solid #ffffff2c;border-radius:10px;background:#21152f;touch-action:none}
 .snake-restart{margin-top:9px;border:1px solid #ffffff40;border-radius:10px;padding:8px 12px;background:linear-gradient(135deg,#8e75d5,#e96ca7);color:white;font:700 11px 'DM Sans';cursor:pointer}
+
+/* ChatGPT-style navigation sidebar */
+.side-nav{display:flex;flex-direction:column;gap:3px;margin-top:15px}
+.side-nav-link{width:100%;display:flex;align-items:center;gap:12px;padding:10px 11px;border:0;border-radius:10px;background:transparent;color:#674b59;text-align:left;font:500 13px 'DM Sans';cursor:pointer;transition:background .15s}
+.side-nav-link span{width:18px;text-align:center;font-size:17px;color:#9d7186}
+.side-nav-link:hover,.side-nav-link.active{background:#ffffff8a;color:#4c3040}
+.projects-label{margin-top:25px!important;margin-bottom:9px!important;font-size:13px!important;letter-spacing:0!important;color:#765568!important;font-weight:700!important}
+.projects-empty{padding:8px 10px 13px;color:#a98d9a;font-size:12px}
+.recent-label{margin-top:10px!important;margin-bottom:8px!important;font-size:13px!important;letter-spacing:0!important;color:#765568!important;font-weight:700!important}
+.sidebar .history-list{min-height:55px}
+@media(max-width:760px){.sidebar{z-index:30}.side-nav-link{padding:12px}.projects-empty{padding-bottom:8px}}
