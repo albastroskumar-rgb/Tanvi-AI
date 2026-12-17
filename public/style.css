@@ -164,3 +164,7 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 .github-repo p{margin:6px 0;color:#d8c4cf;line-height:1.45}
 .github-repo-meta{display:flex;gap:14px;flex-wrap:wrap;color:#c5a9ba;font-size:11px}
 @media(max-width:650px){.github-search-form{flex-direction:column}.github-explorer-head{align-items:flex-start}}
+
+.voice-btn{padding:9px 13px;border:1px solid #e9a7cc88;border-radius:22px;background:#ffffff16;color:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.voice-btn.listening{background:#d94d82;color:white;animation:voicePulse 1s infinite}
+@keyframes voicePulse{50%{box-shadow:0 0 0 6px #e88abd33}}
