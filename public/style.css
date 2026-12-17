@@ -168,3 +168,8 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 .voice-btn{padding:9px 13px;border:1px solid #e9a7cc88;border-radius:22px;background:#ffffff16;color:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 .voice-btn.listening{background:#d94d82;color:white;animation:voicePulse 1s infinite}
 @keyframes voicePulse{50%{box-shadow:0 0 0 6px #e88abd33}}
+
+.video-btn{padding:9px 13px;border:1px solid #a995ed88;border-radius:22px;background:linear-gradient(120deg,#ffffff18,#a995ed30);color:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.video-btn:disabled{opacity:.5;cursor:wait}
+.video-message video{display:block;width:min(100%,560px);max-height:420px;border-radius:12px;margin-top:10px;background:#120c1b}
+@media(max-width:650px){.composer-bottom{gap:5px;flex-wrap:wrap}.video-btn,.voice-btn{padding:8px 10px;font-size:11px}}
