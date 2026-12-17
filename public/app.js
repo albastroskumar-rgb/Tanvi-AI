@@ -145,12 +145,20 @@ async function generateImage(requestedPrompt){
     box.focus();
   }
 }
+function speakTanvi(text){
+  if(!("speechSynthesis" in window)||!text)return;
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(String(text).slice(0,1800));
+  utterance.lang="hi-IN";utterance.rate=1;utterance.pitch=1.05;
+  window.speechSynthesis.speak(utterance);
+}
 function add(role,text){
   const d=document.createElement("div");
   d.className="msg "+role;
   d.textContent=text;
   list.appendChild(d);
   d.scrollIntoView({behavior:"smooth",block:"end"});
+  if(role==="assistant")speakTanvi(text);
 }
 async function sendMessage(text){
   text=String(text||"").trim();
@@ -196,6 +204,20 @@ async function sendMessage(text){
     add("assistant","Sorry, I couldn't reply: "+err.message);
   }finally{send.disabled=false;box.focus();}
 }
+
+const voiceButton=document.getElementById("voiceChat");
+const VoiceRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let voiceRecognition=null,voiceListening=false,voiceFinal="";
+if(VoiceRecognition){
+ voiceRecognition=new VoiceRecognition();
+ voiceRecognition.lang="hi-IN";voiceRecognition.continuous=false;voiceRecognition.interimResults=true;
+ voiceRecognition.onstart=()=>{voiceListening=true;voiceFinal="";voiceButton.classList.add("listening");voiceButton.textContent="⏹ Sun raha hoon…";documentStatus.textContent="Tanvi sun rahi hai, boliye…";};
+ voiceRecognition.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)voiceFinal+=t;else interim+=t;}box.value=(voiceFinal+" "+interim).trim();};
+ voiceRecognition.onerror=e=>{documentStatus.textContent=e.error==="not-allowed"?"Microphone permission allow karo.":"Voice error: "+e.error;};
+ voiceRecognition.onend=()=>{voiceListening=false;voiceButton.classList.remove("listening");voiceButton.textContent="🎤 Talk";if(voiceFinal.trim()){box.value=voiceFinal.trim();sendMessage(box.value);}};
+ voiceButton.addEventListener("click",()=>{if(voiceListening){voiceRecognition.stop();return;}try{window.speechSynthesis?.cancel();voiceRecognition.start();}catch(e){documentStatus.textContent="Mic start nahi hua. Dobara try karo.";}});
+}else{voiceButton.addEventListener("click",()=>{documentStatus.textContent="Voice input ke liye Chrome ya Edge use karo.";});}
+
 form.addEventListener("submit",e=>{e.preventDefault();sendMessage(box.value);});
 attachDocumentButton.addEventListener("click",()=>documentInput.click());
 documentInput.addEventListener("change",async()=>{
