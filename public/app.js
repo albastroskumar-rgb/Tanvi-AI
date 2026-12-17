@@ -279,3 +279,24 @@ window.addEventListener("load",()=>{
   document.addEventListener("pointermove",e=>follow(e.clientX,e.clientY),{passive:true});
   document.addEventListener("pointerleave",()=>eyes.forEach(p=>p.style.transform="translate(0,0)"));
 })();
+
+document.getElementById("sideImages").addEventListener("click",()=>{
+  box.placeholder="Describe the image you want Tanvi to create…";
+  box.focus();
+  document.getElementById("sidebar").classList.remove("open");
+});
+document.getElementById("sideLibrary").addEventListener("click",()=>{
+  add("assistant","Your Library will show saved images and files here. This section is coming soon.");
+  document.getElementById("sidebar").classList.remove("open");
+});
+document.getElementById("sidePlugins").addEventListener("click",()=>{
+  add("assistant","Plugins section is coming soon to Tanvi AI.");
+  document.getElementById("sidebar").classList.remove("open");
+});
+document.getElementById("sideMore").addEventListener("click",()=>{
+  const memory=document.querySelector(".memory-card");
+  const owner=document.querySelector(".owner-card");
+  const open=memory.hidden;
+  memory.hidden=!open;owner.hidden=!open;
+  document.getElementById("sideMore").classList.toggle("active",open);
+});
