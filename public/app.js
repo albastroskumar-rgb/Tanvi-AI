@@ -289,10 +289,25 @@ document.getElementById("sideLibrary").addEventListener("click",()=>{
   add("assistant","Your Library will show saved images and files here. This section is coming soon.");
   document.getElementById("sidebar").classList.remove("open");
 });
+const pluginsPage=document.getElementById("pluginsPage");
+const pluginNotice=document.getElementById("pluginNotice");
+const topTitle=document.querySelector(".top-title");
 document.getElementById("sidePlugins").addEventListener("click",()=>{
-  add("assistant","Plugins section is coming soon to Tanvi AI.");
+  document.getElementById("welcome").hidden=true;
+  document.getElementById("messages").hidden=true;
+  pluginsPage.hidden=false;
+  topTitle.textContent="Plugins";
   document.getElementById("sidebar").classList.remove("open");
 });
+document.getElementById("closePlugins").addEventListener("click",()=>{
+  pluginsPage.hidden=true;
+  document.getElementById("welcome").hidden=false;
+  document.getElementById("messages").hidden=false;
+  topTitle.innerHTML='New conversation <span class="model-pill"><i></i> Gemini</span>';
+});
+pluginsPage.querySelectorAll("[data-plugin]").forEach(button=>button.addEventListener("click",()=>{
+  pluginNotice.textContent=button.dataset.plugin+": connection is not set up yet. Secure sign-in and permission setup are required before this app can be used.";
+}));
 document.getElementById("sideMore").addEventListener("click",()=>{
   const memory=document.querySelector(".memory-card");
   const owner=document.querySelector(".owner-card");
