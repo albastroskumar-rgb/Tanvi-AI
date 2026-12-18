@@ -1,12 +1,11 @@
-const CACHE_NAME = "tanvi-ai-shell-v3";
+const CACHE_NAME = "tanvi-ai-shell-v2";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/style.css",
   "/app.js",
   "/manifest.webmanifest",
-  "/icon.svg",
-  "/tanvi-logo.webp"
+  "/icon.svg"
 ];
 
 self.addEventListener("install", (event) => {
