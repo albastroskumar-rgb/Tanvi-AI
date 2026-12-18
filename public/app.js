@@ -208,6 +208,21 @@ function add(role,text){
 async function sendMessage(text){
   text=String(text||"").trim();
   if(!text||send.disabled)return;
+  // Route natural video-generation requests to the real video endpoint, not Gemini chat.
+  const videoWord = /\\b(?:video|vedio|vidio|clip)\\b/i.test(text);
+  const videoAction = /\\b(?:make|create|generate|genrate|bana|banao|banado|banaao|tayyar)\\b/i.test(text);
+  const asksForVideo = videoWord && videoAction;
+  if(asksForVideo){
+    const videoPrompt=text
+      .replace(/\\b(?:please|can you|could you|i want|i need|make|create|generate|genrate|a|an|the|video|vedio|vidio|clip|of|for|me|bana|banao|banado|banaao|tayyar|karo|kar|do|mujhe|mere|liye|ek)\\b/gi," ")
+      .replace(/[:,-]/g," ")
+      .replace(/\\s+/g," ").trim();
+    if(!videoPrompt){
+      add("assistant","Bilkul! 😊 Kaisa video banana hai? Scene ka description likho, phir 🎬 Create Video dabao.");
+      return;
+    }
+    return generateVideo(videoPrompt);
+  }
   // Understand natural image requests, including Hinglish and common spelling mistakes.
   const imageWord = /\b(?:image|iamge|imgae|imge|imag|iamg|picture|pic|photo|photograph|tasveer|tasvir)\b/i.test(text);
   const imageAction = /\b(?:make|maek|create|creat|generate|genrate|draw|design|render|bana|banao|banado|banaao|dikhao)\b/i.test(text);
