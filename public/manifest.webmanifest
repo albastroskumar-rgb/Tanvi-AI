@@ -11,9 +11,9 @@
   "theme_color": "#f8dce7",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "/tanvi-logo.webp",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/webp",
       "purpose": "any maskable"
     }
   ]
