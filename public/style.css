@@ -173,5 +173,3 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 .video-btn:disabled{opacity:.5;cursor:wait}
 .video-message video{display:block;width:min(100%,560px);max-height:420px;border-radius:12px;margin-top:10px;background:#120c1b}
 @media(max-width:650px){.composer-bottom{gap:5px;flex-wrap:wrap}.video-btn,.voice-btn{padding:8px 10px;font-size:11px}}
-
-.brand-mark{overflow:hidden}.brand-mark img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}.boot-logo{object-fit:contain}.profile-avatar{object-fit:cover}
